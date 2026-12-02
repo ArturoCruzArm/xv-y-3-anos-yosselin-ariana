@@ -270,3 +270,6 @@ footer small{font:400 .66rem/1.8 var(--sans);opacity:.6}
 .lightbox img{max-width:92vw;max-height:86vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .lightbox button{position:absolute;background:transparent;border:0;color:#fff;font-size:2.6rem;line-height:1;cursor:pointer;padding:.4rem .8rem}
 .lb-close{top:10px;right:10px}.lb-prev{left:4px;top:50%;transform:translateY(-50%)}.lb-next{right:4px;top:50%;transform:translateY(-50%)}
+
+.map-link{display:inline-flex;align-items:center;gap:.4em;margin-top:.9rem;padding:.55em 1.2em;border:1px solid currentColor;border-radius:999px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit}
+.map-link:hover{opacity:.75}
