@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Polling: sincronizar con otros usuarios cada 30 segundos
     if (sbDisponible) {
-        setInterval(() => { if (!modalOpen) loadSelections(true); }, 30000);
+        setInterval(() => { if (document.hidden) return; if (!modalOpen) loadSelections(true); }, 120000); // Disk IO: antes 20-30 s
     }
 
     // Keyboard navigation
