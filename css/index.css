@@ -273,3 +273,6 @@ footer small{font:400 .66rem/1.8 var(--sans);opacity:.6}
 
 .map-link{display:inline-flex;align-items:center;gap:.4em;margin-top:.9rem;padding:.55em 1.2em;border:1px solid currentColor;border-radius:999px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit}
 .map-link:hover{opacity:.75}
+
+/* Bloquear guardar fotos (galería y lightbox) */
+.gal-grid a,.gal-grid img,#lightbox img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
