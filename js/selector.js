@@ -3,7 +3,7 @@
 // ========================================
 // GLOBAL VARIABLES - XV Años Yosselin & 3 Años Ariana
 // ========================================
-// Lista de fotos en orden de toma. Total: 314 (sesión previa)
+// Lista de fotos en orden de toma. Total: 323 (314 de sesión + 9 retratos)
 // OJO: las selecciones se guardan por posición. Las fotos nuevas SIEMPRE van al final; no reordenar ni quitar.
 const photos = [
     "imagenes/IMG_5741.webp", "imagenes/IMG_5742.webp", "imagenes/IMG_5743.webp", "imagenes/IMG_5744.webp", "imagenes/IMG_5745.webp",
@@ -69,6 +69,16 @@ const photos = [
     "imagenes/IMG_6041.webp", "imagenes/IMG_6042.webp", "imagenes/IMG_6043.webp", "imagenes/IMG_6044.webp", "imagenes/IMG_6045.webp",
     "imagenes/IMG_6046.webp", "imagenes/IMG_6047.webp", "imagenes/IMG_6048.webp", "imagenes/IMG_6049.webp", "imagenes/IMG_6050.webp",
     "imagenes/IMG_6051.webp", "imagenes/IMG_6052.webp", "imagenes/IMG_6053.webp", "imagenes/IMG_6054.webp",
+    // Retratos agregados el 31-dic-2026
+    "imagenes/Sonrisa infantil en vestido fucsia-1.webp",
+    "imagenes/Sonrisa fucsia en el parque-2.webp",
+    "imagenes/Retrato sonriente con vestido fucsia-3.webp",
+    "imagenes/Abrazo fucsia en el parque-4.webp",
+    "imagenes/Quinceañera y niña en el parque-5.webp",
+    "imagenes/Niña sonriente en vestido fucsia-6.webp",
+    "imagenes/Quinceañera fucsia con ramo en parque-7.webp",
+    "imagenes/Quinceañera en vestido fucsia bajo el cielo-8.webp",
+    "imagenes/Pequeña con vestido fucsia en el parque.webp",
 ];
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
