@@ -3,7 +3,7 @@
 // ========================================
 // GLOBAL VARIABLES - XV Años Yosselin & 3 Años Ariana
 // ========================================
-// Lista de fotos en orden de toma. Total: 323 (314 de sesión + 9 retratos)
+// Lista de fotos en orden de toma. Total: 333 (314 de sesión + 19 retratos)
 // OJO: las selecciones se guardan por posición. Las fotos nuevas SIEMPRE van al final; no reordenar ni quitar.
 const photos = [
     "imagenes/IMG_5741.webp", "imagenes/IMG_5742.webp", "imagenes/IMG_5743.webp", "imagenes/IMG_5744.webp", "imagenes/IMG_5745.webp",
@@ -79,6 +79,16 @@ const photos = [
     "imagenes/Quinceañera fucsia con ramo en parque-7.webp",
     "imagenes/Quinceañera en vestido fucsia bajo el cielo-8.webp",
     "imagenes/Pequeña con vestido fucsia en el parque.webp",
+    "imagenes/Niña con rosa blanca en jardín-1.webp",
+    "imagenes/Niña de fucsia mirando al cielo-2.webp",
+    "imagenes/Retrato de niña con rizos al atardecer-3.webp",
+    "imagenes/Niña y mariposa bajo el árbol-4.webp",
+    "imagenes/Quinceañera y niña comparten un ramo-5.webp",
+    "imagenes/Quinceañera y niña de la mano-6.webp",
+    "imagenes/Beso tierno entre quinceañera y niña-7.webp",
+    "imagenes/Sonrisas fucsias bajo el cielo pastel-8.webp",
+    "imagenes/Quinceañera fucsia mirando sobre el hombro-9.webp",
+    "imagenes/Quinceañera de fucsia en el jardín-10.webp",
 ];
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
