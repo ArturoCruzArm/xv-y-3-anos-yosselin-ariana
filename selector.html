@@ -10,24 +10,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
-    <link rel="stylesheet" href="css/selector.css?v=1">
+    <link rel="stylesheet" href="css/selector.css?v=2">
 </head>
 <body>
     <header class="header">
         <h1 class="main-title">Yosselin & Ariana</h1>
         <p class="subtitle">XV Años & 3 Años</p>
-        <p class="instructions">Selecciona las fotos para impresión</p>
+        <p class="instructions">Elige 1 foto para ampliación con marco y hasta 150 para impresión</p>
     </header>
 
     <div class="container">
         <!-- Control Panel -->
         <div class="control-panel">
             <div class="stats-row">
+                <div class="stat-card ampliacion">
+                    <span class="stat-icon">🖼️</span>
+                    <div class="stat-info">
+                        <h3>Ampliación</h3>
+                        <span class="stat-count" id="countAmpliacion">0/1</span>
+                    </div>
+                </div>
                 <div class="stat-card impresion">
                     <span class="stat-icon">📸</span>
                     <div class="stat-info">
                         <h3>Impresión</h3>
-                        <span class="stat-count" id="countImpresion">0/100</span>
+                        <span class="stat-count" id="countImpresion">0/150</span>
                     </div>
                 </div>
                 <div class="stat-card invitacion">
@@ -53,13 +60,14 @@
                 </div>
             </div>
 
-            <!-- Aviso costo adicional (aparece si se superan las 100 fotos) -->
+            <!-- Aviso costo adicional (aparece si se superan las 150 fotos) -->
             <div id="extraCostDisplay" style="display:none; background:rgba(255,152,0,0.15); border:1.5px solid #ff9800; border-radius:10px; padding:10px 16px; margin:10px 0; text-align:center; color:#ff9800;">
                 ⚠️ Fotos adicionales: <strong id="extraCostDetail"></strong> — Costo extra: <strong id="extraCostAmount"></strong>
             </div>
 
             <div class="action-buttons">
                 <button class="btn btn-filter active" id="btnFilterAll" data-filter="all">Todas</button>
+                <button class="btn btn-filter filter-ampliacion" id="btnFilterAmpliacion" data-filter="ampliacion">Ampliación</button>
                 <button class="btn btn-filter filter-impresion" id="btnFilterImpresion" data-filter="impresion">Impresión</button>
                 <button class="btn btn-filter filter-invitacion" id="btnFilterInvitacion" data-filter="invitacion">Invitación</button>
                 <button class="btn btn-filter filter-descartada" id="btnFilterDescartada" data-filter="descartada">Descartadas</button>
@@ -101,6 +109,12 @@
                     <p class="modal-subtitle">Selecciona las categorías para esta imagen</p>
 
                     <div class="option-buttons">
+                        <button class="option-btn ampliacion" data-category="ampliacion">
+                            <span class="option-icon">🖼️</span>
+                            <span class="option-text">Ampliación con marco</span>
+                            <span class="option-check">✓</span>
+                        </button>
+
                         <button class="option-btn impresion" data-category="impresion">
                             <span class="option-icon">📸</span>
                             <span class="option-text">Impresión (5x7)</span>
@@ -133,7 +147,9 @@
     <div class="toast" id="toast"></div>
 
     <script>window.EVENT_CONFIG = { telefono: '5214761448132', nombre: 'Yosselin & Ariana', fechaEvento: new Date(2027, 0, 9, 17, 0, 0), costoFotoAdicional: 15 };</script>
-    <script src="js/selector.js?v=2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/selector.js?v=4"></script>
+    <script src="js/selector-sb.js?v=1"></script>
     <script src="js/visitas.js?v=1"></script>
 <script src="js/foro7-footer.js?v=1"></script>
 

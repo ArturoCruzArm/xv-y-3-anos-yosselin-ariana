@@ -1220,3 +1220,9 @@ img {
     -moz-user-drag: none;
     -o-user-drag: none;
 }
+
+/* Ampliación con marco */
+:root { --color-ampliacion: #ff9800; }
+.stat-card.ampliacion, .photo-card.has-ampliacion, .option-btn.ampliacion.selected { border-color: var(--color-ampliacion); }
+.filter-ampliacion.active { background: var(--color-ampliacion); border-color: var(--color-ampliacion); }
+.badge-ampliacion { background: var(--color-ampliacion); }

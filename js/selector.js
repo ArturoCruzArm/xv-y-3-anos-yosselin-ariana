@@ -1,49 +1,74 @@
-// ========================================
-// SUPABASE CONFIG
-// ========================================
-const SUPABASE_URL  = 'https://nzpujmlienzfetqcgsxz.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56cHVqbWxpZW56ZmV0cWNnc3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2ODYzMzYsImV4cCI6MjA5MDI2MjMzNn0.xl3lsb-KYj5tVLKTnzpbsdEGoV9ySnswH4eyRuyEH1s';
-const EVENTO_SLUG   = 'xv-y-3-anos-yosselin-ariana';
-const SB_HEADERS    = { 'apikey': SUPABASE_ANON, 'Authorization': `Bearer ${SUPABASE_ANON}`, 'Content-Type': 'application/json' };
-
-function getSessionId() {
-    const KEY = 'foro7_sid';
-    let sid = localStorage.getItem(KEY);
-    if (!sid) { sid = crypto.randomUUID(); localStorage.setItem(KEY, sid); }
-    return sid;
-}
-const SESSION_ID = getSessionId();
-let eventoIdCache = null;
-let sbDisponible  = true;
-
-async function sbGetEventoId() {
-    if (eventoIdCache) return eventoIdCache;
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/eventos?slug=eq.${EVENTO_SLUG}&select=id&limit=1`, { headers: SB_HEADERS });
-    const [ev] = await r.json();
-    eventoIdCache = ev?.id || null;
-    return eventoIdCache;
-}
-
-async function sbRegistrarVisita(pagina = 'selector') {
-    try {
-        const evento_id = await sbGetEventoId();
-        if (!evento_id) return;
-        await fetch(`${SUPABASE_URL}/rest/v1/visitas`, {
-            method: 'POST',
-            headers: { ...SB_HEADERS, 'Prefer': 'return=minimal' },
-            body: JSON.stringify({ evento_id, pagina, session_id: SESSION_ID })
-        });
-    } catch(e) {}
-}
+// La sincronización con Supabase vive en js/selector-sb.js
 
 // ========================================
 // GLOBAL VARIABLES - XV Años Yosselin & 3 Años Ariana
 // ========================================
-// Lista de fotos — se genera cuando se suban las imágenes
-// Total: 0 fotos
+// Lista de fotos en orden de toma. Total: 314 (sesión previa)
+// OJO: las selecciones se guardan por posición. Las fotos nuevas SIEMPRE van al final; no reordenar ni quitar.
 const photos = [
-    // Agregar fotos aquí cuando se suban las imágenes del evento
-    // "imagenes/DSC_0001.webp","imagenes/DSC_2778.webp","imagenes/DSC_2779.webp","imagenes/DSC_2780.webp",
+    "imagenes/IMG_5741.webp", "imagenes/IMG_5742.webp", "imagenes/IMG_5743.webp", "imagenes/IMG_5744.webp", "imagenes/IMG_5745.webp",
+    "imagenes/IMG_5746.webp", "imagenes/IMG_5747.webp", "imagenes/IMG_5748.webp", "imagenes/IMG_5749.webp", "imagenes/IMG_5750.webp",
+    "imagenes/IMG_5751.webp", "imagenes/IMG_5752.webp", "imagenes/IMG_5753.webp", "imagenes/IMG_5754.webp", "imagenes/IMG_5755.webp",
+    "imagenes/IMG_5756.webp", "imagenes/IMG_5757.webp", "imagenes/IMG_5758.webp", "imagenes/IMG_5759.webp", "imagenes/IMG_5760.webp",
+    "imagenes/IMG_5761.webp", "imagenes/IMG_5762.webp", "imagenes/IMG_5763.webp", "imagenes/IMG_5764.webp", "imagenes/IMG_5765.webp",
+    "imagenes/IMG_5766.webp", "imagenes/IMG_5767.webp", "imagenes/IMG_5768.webp", "imagenes/IMG_5769.webp", "imagenes/IMG_5770.webp",
+    "imagenes/IMG_5771.webp", "imagenes/IMG_5772.webp", "imagenes/IMG_5773.webp", "imagenes/IMG_5774.webp", "imagenes/IMG_5775.webp",
+    "imagenes/IMG_5776.webp", "imagenes/IMG_5777.webp", "imagenes/IMG_5778.webp", "imagenes/IMG_5779.webp", "imagenes/IMG_5780.webp",
+    "imagenes/IMG_5781.webp", "imagenes/IMG_5782.webp", "imagenes/IMG_5783.webp", "imagenes/IMG_5784.webp", "imagenes/IMG_5785.webp",
+    "imagenes/IMG_5786.webp", "imagenes/IMG_5787.webp", "imagenes/IMG_5788.webp", "imagenes/IMG_5789.webp", "imagenes/IMG_5790.webp",
+    "imagenes/IMG_5791.webp", "imagenes/IMG_5792.webp", "imagenes/IMG_5793.webp", "imagenes/IMG_5794.webp", "imagenes/IMG_5795.webp",
+    "imagenes/IMG_5796.webp", "imagenes/IMG_5797.webp", "imagenes/IMG_5798.webp", "imagenes/IMG_5799.webp", "imagenes/IMG_5800.webp",
+    "imagenes/IMG_5801.webp", "imagenes/IMG_5802.webp", "imagenes/IMG_5803.webp", "imagenes/IMG_5804.webp", "imagenes/IMG_5805.webp",
+    "imagenes/IMG_5806.webp", "imagenes/IMG_5807.webp", "imagenes/IMG_5808.webp", "imagenes/IMG_5809.webp", "imagenes/IMG_5810.webp",
+    "imagenes/IMG_5811.webp", "imagenes/IMG_5812.webp", "imagenes/IMG_5813.webp", "imagenes/IMG_5814.webp", "imagenes/IMG_5815.webp",
+    "imagenes/IMG_5816.webp", "imagenes/IMG_5817.webp", "imagenes/IMG_5818.webp", "imagenes/IMG_5819.webp", "imagenes/IMG_5820.webp",
+    "imagenes/IMG_5821.webp", "imagenes/IMG_5822.webp", "imagenes/IMG_5823.webp", "imagenes/IMG_5824.webp", "imagenes/IMG_5825.webp",
+    "imagenes/IMG_5826.webp", "imagenes/IMG_5827.webp", "imagenes/IMG_5828.webp", "imagenes/IMG_5829.webp", "imagenes/IMG_5830.webp",
+    "imagenes/IMG_5831.webp", "imagenes/IMG_5832.webp", "imagenes/IMG_5833.webp", "imagenes/IMG_5834.webp", "imagenes/IMG_5835.webp",
+    "imagenes/IMG_5836.webp", "imagenes/IMG_5837.webp", "imagenes/IMG_5838.webp", "imagenes/IMG_5839.webp", "imagenes/IMG_5840.webp",
+    "imagenes/IMG_5841.webp", "imagenes/IMG_5842.webp", "imagenes/IMG_5843.webp", "imagenes/IMG_5844.webp", "imagenes/IMG_5845.webp",
+    "imagenes/IMG_5846.webp", "imagenes/IMG_5847.webp", "imagenes/IMG_5848.webp", "imagenes/IMG_5849.webp", "imagenes/IMG_5850.webp",
+    "imagenes/IMG_5851.webp", "imagenes/IMG_5852.webp", "imagenes/IMG_5853.webp", "imagenes/IMG_5854.webp", "imagenes/IMG_5855.webp",
+    "imagenes/IMG_5856.webp", "imagenes/IMG_5857.webp", "imagenes/IMG_5858.webp", "imagenes/IMG_5859.webp", "imagenes/IMG_5860.webp",
+    "imagenes/IMG_5861.webp", "imagenes/IMG_5862.webp", "imagenes/IMG_5863.webp", "imagenes/IMG_5864.webp", "imagenes/IMG_5865.webp",
+    "imagenes/IMG_5866.webp", "imagenes/IMG_5867.webp", "imagenes/IMG_5868.webp", "imagenes/IMG_5869.webp", "imagenes/IMG_5870.webp",
+    "imagenes/IMG_5871.webp", "imagenes/IMG_5872.webp", "imagenes/IMG_5873.webp", "imagenes/IMG_5874.webp", "imagenes/IMG_5875.webp",
+    "imagenes/IMG_5876.webp", "imagenes/IMG_5877.webp", "imagenes/IMG_5878.webp", "imagenes/IMG_5879.webp", "imagenes/IMG_5880.webp",
+    "imagenes/IMG_5881.webp", "imagenes/IMG_5882.webp", "imagenes/IMG_5883.webp", "imagenes/IMG_5884.webp", "imagenes/IMG_5885.webp",
+    "imagenes/IMG_5886.webp", "imagenes/IMG_5887.webp", "imagenes/IMG_5888.webp", "imagenes/IMG_5889.webp", "imagenes/IMG_5890.webp",
+    "imagenes/IMG_5891.webp", "imagenes/IMG_5892.webp", "imagenes/IMG_5893.webp", "imagenes/IMG_5894.webp", "imagenes/IMG_5895.webp",
+    "imagenes/IMG_5896.webp", "imagenes/IMG_5897.webp", "imagenes/IMG_5898.webp", "imagenes/IMG_5899.webp", "imagenes/IMG_5900.webp",
+    "imagenes/IMG_5901.webp", "imagenes/IMG_5902.webp", "imagenes/IMG_5903.webp", "imagenes/IMG_5904.webp", "imagenes/IMG_5905.webp",
+    "imagenes/IMG_5906.webp", "imagenes/IMG_5907.webp", "imagenes/IMG_5908.webp", "imagenes/IMG_5909.webp", "imagenes/IMG_5910.webp",
+    "imagenes/IMG_5911.webp", "imagenes/IMG_5912.webp", "imagenes/IMG_5913.webp", "imagenes/IMG_5914.webp", "imagenes/IMG_5915.webp",
+    "imagenes/IMG_5916.webp", "imagenes/IMG_5917.webp", "imagenes/IMG_5918.webp", "imagenes/IMG_5919.webp", "imagenes/IMG_5920.webp",
+    "imagenes/IMG_5921.webp", "imagenes/IMG_5922.webp", "imagenes/IMG_5923.webp", "imagenes/IMG_5924.webp", "imagenes/IMG_5925.webp",
+    "imagenes/IMG_5926.webp", "imagenes/IMG_5927.webp", "imagenes/IMG_5928.webp", "imagenes/IMG_5929.webp", "imagenes/IMG_5930.webp",
+    "imagenes/IMG_5931.webp", "imagenes/IMG_5932.webp", "imagenes/IMG_5933.webp", "imagenes/IMG_5934.webp", "imagenes/IMG_5935.webp",
+    "imagenes/IMG_5936.webp", "imagenes/IMG_5937.webp", "imagenes/IMG_5938.webp", "imagenes/IMG_5939.webp", "imagenes/IMG_5940.webp",
+    "imagenes/IMG_5941.webp", "imagenes/IMG_5942.webp", "imagenes/IMG_5943.webp", "imagenes/IMG_5944.webp", "imagenes/IMG_5945.webp",
+    "imagenes/IMG_5946.webp", "imagenes/IMG_5947.webp", "imagenes/IMG_5948.webp", "imagenes/IMG_5949.webp", "imagenes/IMG_5950.webp",
+    "imagenes/IMG_5951.webp", "imagenes/IMG_5952.webp", "imagenes/IMG_5953.webp", "imagenes/IMG_5954.webp", "imagenes/IMG_5955.webp",
+    "imagenes/IMG_5956.webp", "imagenes/IMG_5957.webp", "imagenes/IMG_5958.webp", "imagenes/IMG_5959.webp", "imagenes/IMG_5960.webp",
+    "imagenes/IMG_5961.webp", "imagenes/IMG_5962.webp", "imagenes/IMG_5963.webp", "imagenes/IMG_5964.webp", "imagenes/IMG_5965.webp",
+    "imagenes/IMG_5966.webp", "imagenes/IMG_5967.webp", "imagenes/IMG_5968.webp", "imagenes/IMG_5969.webp", "imagenes/IMG_5970.webp",
+    "imagenes/IMG_5971.webp", "imagenes/IMG_5972.webp", "imagenes/IMG_5973.webp", "imagenes/IMG_5974.webp", "imagenes/IMG_5975.webp",
+    "imagenes/IMG_5976.webp", "imagenes/IMG_5977.webp", "imagenes/IMG_5978.webp", "imagenes/IMG_5979.webp", "imagenes/IMG_5980.webp",
+    "imagenes/IMG_5981.webp", "imagenes/IMG_5982.webp", "imagenes/IMG_5983.webp", "imagenes/IMG_5984.webp", "imagenes/IMG_5985.webp",
+    "imagenes/IMG_5986.webp", "imagenes/IMG_5987.webp", "imagenes/IMG_5988.webp", "imagenes/IMG_5989.webp", "imagenes/IMG_5990.webp",
+    "imagenes/IMG_5991.webp", "imagenes/IMG_5992.webp", "imagenes/IMG_5993.webp", "imagenes/IMG_5994.webp", "imagenes/IMG_5995.webp",
+    "imagenes/IMG_5996.webp", "imagenes/IMG_5997.webp", "imagenes/IMG_5998.webp", "imagenes/IMG_5999.webp", "imagenes/IMG_6000.webp",
+    "imagenes/IMG_6001.webp", "imagenes/IMG_6002.webp", "imagenes/IMG_6003.webp", "imagenes/IMG_6004.webp", "imagenes/IMG_6005.webp",
+    "imagenes/IMG_6006.webp", "imagenes/IMG_6007.webp", "imagenes/IMG_6008.webp", "imagenes/IMG_6009.webp", "imagenes/IMG_6010.webp",
+    "imagenes/IMG_6011.webp", "imagenes/IMG_6012.webp", "imagenes/IMG_6013.webp", "imagenes/IMG_6014.webp", "imagenes/IMG_6015.webp",
+    "imagenes/IMG_6016.webp", "imagenes/IMG_6017.webp", "imagenes/IMG_6018.webp", "imagenes/IMG_6019.webp", "imagenes/IMG_6020.webp",
+    "imagenes/IMG_6021.webp", "imagenes/IMG_6022.webp", "imagenes/IMG_6023.webp", "imagenes/IMG_6024.webp", "imagenes/IMG_6025.webp",
+    "imagenes/IMG_6026.webp", "imagenes/IMG_6027.webp", "imagenes/IMG_6028.webp", "imagenes/IMG_6029.webp", "imagenes/IMG_6030.webp",
+    "imagenes/IMG_6031.webp", "imagenes/IMG_6032.webp", "imagenes/IMG_6033.webp", "imagenes/IMG_6034.webp", "imagenes/IMG_6035.webp",
+    "imagenes/IMG_6036.webp", "imagenes/IMG_6037.webp", "imagenes/IMG_6038.webp", "imagenes/IMG_6039.webp", "imagenes/IMG_6040.webp",
+    "imagenes/IMG_6041.webp", "imagenes/IMG_6042.webp", "imagenes/IMG_6043.webp", "imagenes/IMG_6044.webp", "imagenes/IMG_6045.webp",
+    "imagenes/IMG_6046.webp", "imagenes/IMG_6047.webp", "imagenes/IMG_6048.webp", "imagenes/IMG_6049.webp", "imagenes/IMG_6050.webp",
+    "imagenes/IMG_6051.webp", "imagenes/IMG_6052.webp", "imagenes/IMG_6053.webp", "imagenes/IMG_6054.webp",
 ];
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
@@ -57,16 +82,18 @@ const CONFIG = {
     nombre:             (window.EVENT_CONFIG && window.EVENT_CONFIG.nombre)             || 'Yosselin & Ariana',
     telefono:           (window.EVENT_CONFIG && window.EVENT_CONFIG.telefono)           || '',
     fechaEvento:        (window.EVENT_CONFIG && window.EVENT_CONFIG.fechaEvento)        || new Date(2027, 0, 9, 17, 0, 0),
-    limiteImpresion:    100,
+    limiteAmpliacion:   1,
+    limiteImpresion:    150,
     limiteInvitacion:   null,
     costoFotoAdicional: (window.EVENT_CONFIG && window.EVENT_CONFIG.costoFotoAdicional) || 15,
 };
 
-const STORAGE_KEY = 'xv_3_anos_yosselin_ariana_photo_selections';
+const STORAGE_KEY = 'xv_y_3_anos_yosselin_ariana_photo_selections';
 const KEY_FILTER   = 'xv_filter';
 const KEY_SCROLL   = 'xv_scroll';
 const KEY_LAST     = 'xv_last_photo';
 const LIMITES = {
+    ampliacion: CONFIG.limiteAmpliacion,
     impresion: CONFIG.limiteImpresion,
     invitacion: CONFIG.limiteInvitacion
 };
@@ -84,157 +111,59 @@ let modalOpen = false;
 // ========================================
 // LOCAL STORAGE FUNCTIONS
 // ========================================
-function mostrarBannerSinSeleccion() {
-    if (document.getElementById('banner-sin-sel')) return;
-    if (Object.keys(photoSelections).length > 0) return;
-    if (CONFIG.fechaEvento > new Date()) return;
-    const banner = document.createElement('div');
-    banner.id = 'banner-sin-sel';
-    banner.style.cssText = 'background:#78350f;color:#fcd34d;text-align:center;padding:12px 20px;font-size:.88rem;position:sticky;top:0;z-index:200;line-height:1.5;';
-    banner.innerHTML = '📸 <strong>¡Tus fotos están listas!</strong> Aún no has seleccionado ninguna foto. ¡Empieza ahora! <button onclick="this.parentElement.remove()" style="margin-left:12px;background:transparent;border:1px solid #fcd34d;color:#fcd34d;padding:1px 8px;border-radius:4px;cursor:pointer;font-size:.85rem;">×</button>';
-    document.body.insertBefore(banner, document.body.firstChild);
-}
-
-async function loadSelections(isPoll = false) {
-    if (!isPoll) {
-        // Carga inicial: mostrar localStorage de inmediato (cero latencia)
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) photoSelections = JSON.parse(saved);
-        } catch(e) { photoSelections = {}; }
-    }
-
-    if (!sbDisponible) return;
+function loadSelections() {
     try {
-        const evento_id = await sbGetEventoId();
-        if (!evento_id) { sbDisponible = false; return; }
-
-        const r = await fetch(
-            `${SUPABASE_URL}/rest/v1/selecciones?evento_id=eq.${evento_id}&select=foto_index,impresion,invitacion,descartada`,
-            { headers: SB_HEADERS }
-        );
-        if (!r.ok) throw new Error(r.status);
-        const rows = await r.json();
-
-        const sb = {};
-        rows.forEach(row => {
-            if (row.impresion || row.invitacion || row.descartada)
-                sb[row.foto_index] = { impresion: row.impresion, invitacion: row.invitacion, descartada: row.descartada };
-        });
-
-        if (!isPoll) {
-            // Carga inicial: merge y migrar localStorage a Supabase para que otros lo vean
-            const merged = {...sb};
-            Object.entries(photoSelections).forEach(([idx, sel]) => {
-                if (sel.impresion || sel.invitacion || sel.descartada) merged[idx] = sel;
-            });
-            photoSelections = merged;
-            if (Object.keys(photoSelections).length > 0) {
-                sbSyncSelections().catch(e => console.warn('[Supabase] Migración:', e.message));
-            }
-            sbRegistrarVisita('selector');
-            mostrarBannerSinSeleccion();
-        } else {
-            // Polling: Supabase es la verdad compartida, reemplaza estado local
-            photoSelections = sb;
-        }
-
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(photoSelections)); } catch(e) {}
-        renderGallery(); setupLazyLoad(); updateStats(); updateFilterButtons();
-    } catch(e) {
-        console.warn('[Supabase] Usando localStorage:', e.message);
-        sbDisponible = false;
-    }
+        photoSelections = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch(e) { photoSelections = {}; }
 }
 
-async function saveSelections() {
+function saveSelections() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(photoSelections));
     } catch(e) {
         showToast('Error al guardar. Verifica el espacio del navegador.', 'error');
     }
-    if (!sbDisponible) return;
-    sbSyncSelections().catch(e => console.warn('[Supabase] Sync error:', e.message));
 }
 
-async function sbSyncSelections() {
-    const snapshot = {...photoSelections}; // snapshot BEFORE any await
-    const evento_id = await sbGetEventoId();
-    if (!evento_id) return;
-    const rows = Object.entries(snapshot).map(([idx, sel]) => ({
-        evento_id, session_id: SESSION_ID, foto_index: parseInt(idx),
-        impresion: sel.impresion || false, invitacion: sel.invitacion || false, descartada: sel.descartada || false,
-    }));
-    if (rows.length === 0) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/selecciones?on_conflict=evento_id,foto_index`, {
-        method: 'POST',
-        headers: { ...SB_HEADERS, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify(rows)
+// Guarda lo marcado en el modal; solo escribe en Supabase si algo cambió
+function guardarFotoActual() {
+    const idx = currentPhotoIndex;
+    const antes = photoSelections[idx] || {};
+    const sel = {};
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        sel[btn.dataset.category] = btn.classList.contains('selected');
     });
+    if (Object.keys(sel).every(k => !!antes[k] === sel[k])) return;
+
+    if (Object.values(sel).some(Boolean)) {
+        photoSelections[idx] = sel;
+        window.sbSaveSelection(idx, sel);
+    } else {
+        delete photoSelections[idx];
+        window.sbDeleteSelection(idx);
+    }
+    saveSelections();
+    updateCard(idx);
+    updateStats();
+    updateFilterButtons();
 }
 
 function swipeSaveAndNext() {
     if (currentPhotoIndex === null) return;
-    const selectedCategories = {};
-    let hasAnySelection = false;
-    document.querySelectorAll('.option-btn').forEach(btn => {
-        selectedCategories[btn.dataset.category] = btn.classList.contains('selected');
-        if (btn.classList.contains('selected')) hasAnySelection = true;
-    });
-    if (hasAnySelection) {
-        photoSelections[currentPhotoIndex] = selectedCategories;
-    } else {
-        const idx = currentPhotoIndex;
-        delete photoSelections[idx];
-        if (sbDisponible) sbDeleteSelection(idx).catch(e => console.warn('[Supabase] Delete:', e.message));
-    }
-    saveSelections();
-    updateCard(currentPhotoIndex);
-    updateStats();
-    updateFilterButtons();
     navigatePhoto('next');
     showToast('Guardado ✓', 'success');
 }
 
 function swipeClearAndNext() {
     if (currentPhotoIndex === null) return;
-    const idx = currentPhotoIndex;
-    if (photoSelections[idx]) {
-        delete photoSelections[idx];
-        if (sbDisponible) sbDeleteSelection(idx).catch(e => console.warn('[Supabase] Delete:', e.message));
-        saveSelections();
-        updateCard(idx);
-        updateStats();
-        updateFilterButtons();
-    }
     document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
     navigatePhoto('next');
     showToast('Selección quitada', 'success');
 }
 
-async function sbDeleteSelection(foto_index) {
-    const evento_id = await sbGetEventoId();
-    if (!evento_id) return;
-    await fetch(
-        `${SUPABASE_URL}/rest/v1/selecciones?evento_id=eq.${evento_id}&foto_index=eq.${foto_index}`,
-        { method: 'DELETE', headers: SB_HEADERS }
-    );
-}
-
 async function clearAllSelections() {
     if (confirm('¿Estás seguro de que quieres borrar TODAS las selecciones? Esta acción no se puede deshacer.')) {
-        // Borrar de Supabase primero
-        if (sbDisponible) {
-            try {
-                const evento_id = await sbGetEventoId();
-                if (evento_id) {
-                    await fetch(
-                        `${SUPABASE_URL}/rest/v1/selecciones?evento_id=eq.${evento_id}`,
-                        { method: 'DELETE', headers: SB_HEADERS }
-                    );
-                }
-            } catch(e) { console.warn('[Supabase] Error al borrar:', e.message); }
-        }
+        await window.sbDeleteAll();
         photoSelections = {};
         try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
         renderGallery();
@@ -250,6 +179,7 @@ async function clearAllSelections() {
 // ========================================
 function getStats() {
     const stats = {
+        ampliacion: 0,
         impresion: 0,
         invitacion: 0,
         descartada: 0,
@@ -257,6 +187,7 @@ function getStats() {
     };
 
     Object.values(photoSelections).forEach(selection => {
+        if (selection.ampliacion) stats.ampliacion++;
         if (selection.impresion) stats.impresion++;
         if (selection.invitacion) stats.invitacion++;
         if (selection.descartada) stats.descartada++;
@@ -270,6 +201,9 @@ function getStats() {
 function updateStats() {
     const stats = getStats();
 
+    document.getElementById('countAmpliacion').textContent = `${stats.ampliacion}/${LIMITES.ampliacion}`;
+    document.querySelector('.stat-card.ampliacion').style.backgroundColor =
+        stats.ampliacion > LIMITES.ampliacion ? 'rgba(255, 152, 0, 0.25)' : '';
     document.getElementById('countImpresion').textContent =
         LIMITES.impresion ? `${stats.impresion}/${LIMITES.impresion}` : stats.impresion;
     document.getElementById('countInvitacion').textContent = stats.invitacion;
@@ -322,7 +256,7 @@ function renderGallery() {
 
     photos.forEach((photo, index) => {
         const selection = photoSelections[index] || {};
-        const hasAny = selection.impresion || selection.invitacion || selection.descartada;
+        const hasAny = selection.ampliacion || selection.impresion || selection.invitacion || selection.descartada;
 
         const card = document.createElement('div');
         card.className = 'photo-card';
@@ -332,6 +266,7 @@ function renderGallery() {
             card.classList.add('has-descartada');
         } else {
             const categories = [];
+            if (selection.ampliacion) categories.push('ampliacion');
             if (selection.impresion) categories.push('impresion');
             if (selection.invitacion) categories.push('invitacion');
 
@@ -345,6 +280,7 @@ function renderGallery() {
         let badgesHTML = '';
         if (hasAny) {
             badgesHTML = '<div class="photo-badges">';
+            if (selection.ampliacion) badgesHTML += '<span class="badge badge-ampliacion">🖼️ Ampliación</span>';
             if (selection.impresion) badgesHTML += '<span class="badge badge-impresion">📸 Impresión</span>';
             if (selection.invitacion) badgesHTML += '<span class="badge badge-invitacion">💌 Invitación</span>';
             if (selection.descartada) badgesHTML += '<span class="badge badge-descartada">❌ Descartada</span>';
@@ -354,7 +290,7 @@ function renderGallery() {
         const displayNumber = `Foto ${index + 1}`;
         const mediaHTML = `
             <div class="photo-image-container">
-                <img data-src="${photo}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E" alt="${displayNumber}" class="lazy-img">
+                <img data-src="${getThumbPath(photo)}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E" alt="${displayNumber}" class="lazy-img">
             </div>
         `;
 
@@ -428,6 +364,9 @@ function applyFilter() {
             case 'all':
                 show = true;
                 break;
+            case 'ampliacion':
+                show = selection.ampliacion === true;
+                break;
             case 'impresion':
                 show = selection.impresion === true;
                 break;
@@ -438,7 +377,7 @@ function applyFilter() {
                 show = selection.descartada === true;
                 break;
             case 'sin-clasificar':
-                show = !selection.impresion && !selection.invitacion && !selection.descartada;
+                show = !selection.ampliacion && !selection.impresion && !selection.invitacion && !selection.descartada;
                 break;
         }
 
@@ -471,6 +410,8 @@ function updateFilterButtons() {
     const btnSinClasificar = document.getElementById('btnFilterSinClasificar');
 
     if (btnAll) btnAll.textContent = `Todas (${photos.length})`;
+    const btnAmpliacion = document.getElementById('btnFilterAmpliacion');
+    if (btnAmpliacion) btnAmpliacion.textContent = `Ampliación (${stats.ampliacion})`;
     if (btnImpresion) btnImpresion.textContent = `Impresión (${stats.impresion})`;
     if (btnInvitacion) btnInvitacion.textContent = `Invitación (${stats.invitacion})`;
     if (btnDescartada) btnDescartada.textContent = `Descartadas (${stats.descartada})`;
@@ -538,32 +479,8 @@ function navigatePhoto(direction) {
         }
     }
 
-    saveCurrentSelections();
+    guardarFotoActual();
     openModal(newIndex);
-}
-
-function saveCurrentSelections() {
-    if (currentPhotoIndex === null) return;
-
-    const selectedCategories = {};
-    let hasAnySelection = false;
-
-    document.querySelectorAll(".option-btn").forEach(btn => {
-        const category = btn.dataset.category;
-        const isSelected = btn.classList.contains("selected");
-        selectedCategories[category] = isSelected;
-        if (isSelected) hasAnySelection = true;
-    });
-
-    if (hasAnySelection) {
-        photoSelections[currentPhotoIndex] = selectedCategories;
-    } else {
-        delete photoSelections[currentPhotoIndex];
-    }
-
-    saveSelections();
-    updateStats();
-    updateFilterButtons();
 }
 
 function updateNavigationButtons() {
@@ -581,7 +498,7 @@ function updateCard(index) {
     if (!card) return;
 
     const selection = photoSelections[index] || {};
-    const hasAny = selection.impresion || selection.invitacion || selection.descartada;
+    const hasAny = selection.ampliacion || selection.impresion || selection.invitacion || selection.descartada;
 
     // Recalcular clases de color
     card.className = 'photo-card';
@@ -589,6 +506,7 @@ function updateCard(index) {
         card.classList.add('has-descartada');
     } else {
         const cats = [];
+        if (selection.ampliacion) cats.push('ampliacion');
         if (selection.impresion) cats.push('impresion');
         if (selection.invitacion) cats.push('invitacion');
         if (cats.length > 1) card.classList.add('has-multiple');
@@ -601,6 +519,7 @@ function updateCard(index) {
     if (hasAny) {
         const badges = document.createElement('div');
         badges.className = 'photo-badges';
+        if (selection.ampliacion) badges.innerHTML += '<span class="badge badge-ampliacion">🖼️ Ampliación</span>';
         if (selection.impresion) badges.innerHTML += '<span class="badge badge-impresion">📸 Impresión</span>';
         if (selection.invitacion) badges.innerHTML += '<span class="badge badge-invitacion">💌 Invitación</span>';
         if (selection.descartada) badges.innerHTML += '<span class="badge badge-descartada">❌ Descartada</span>';
@@ -611,38 +530,18 @@ function updateCard(index) {
     let show = false;
     switch (currentFilter) {
         case 'all': show = true; break;
+        case 'ampliacion': show = selection.ampliacion === true; break;
         case 'impresion': show = selection.impresion === true; break;
         case 'invitacion': show = selection.invitacion === true; break;
         case 'descartada': show = selection.descartada === true; break;
-        case 'sin-clasificar': show = !selection.impresion && !selection.invitacion && !selection.descartada; break;
+        case 'sin-clasificar': show = !selection.ampliacion && !selection.impresion && !selection.invitacion && !selection.descartada; break;
     }
     card.classList.toggle('hidden', !show);
 }
 
 function saveModalSelection() {
     if (currentPhotoIndex === null) return;
-
-    const selectedCategories = {};
-    let hasAnySelection = false;
-
-    document.querySelectorAll('.option-btn').forEach(btn => {
-        const category = btn.dataset.category;
-        const isSelected = btn.classList.contains('selected');
-        selectedCategories[category] = isSelected;
-        if (isSelected) hasAnySelection = true;
-    });
-
-    if (hasAnySelection) {
-        photoSelections[currentPhotoIndex] = selectedCategories;
-    } else {
-        delete photoSelections[currentPhotoIndex];
-        if (sbDisponible) sbDeleteSelection(currentPhotoIndex).catch(e => console.warn('[Supabase] Delete:', e.message));
-    }
-
-    saveSelections();
-    updateCard(currentPhotoIndex);   // solo actualiza esa tarjeta, sin recargar imágenes
-    updateStats();
-    updateFilterButtons();
+    guardarFotoActual();
     closeModal();
     showToast('Selección guardada correctamente', 'success');
 }
@@ -668,10 +567,11 @@ function exportToJSON() {
 
     photos.forEach((photo, index) => {
         const selection = photoSelections[index];
-        if (selection && (selection.impresion || selection.invitacion || selection.descartada)) {
+        if (selection && (selection.ampliacion || selection.impresion || selection.invitacion || selection.descartada)) {
             exportData.selecciones.push({
                 numero_foto: index + 1,
                 archivo: photo,
+                ampliacion: selection.ampliacion || false,
                 impresion: selection.impresion || false,
                 invitacion: selection.invitacion || false,
                 descartada: selection.descartada || false
@@ -698,9 +598,11 @@ function generateTextSummary() {
     let summary = '🎉 SELECCIÓN DE FOTOS - XV AÑOS YOSSELIN & 3 AÑOS ARIANA\n';
     summary += '═══════════════════════════════════════════════════\n\n';
     summary += `📋 SEGÚN CONTRATO:\n`;
+    summary += `   🖼️ Ampliación con marco: ${LIMITES.ampliacion} foto\n`;
     summary += `   📸 Impresión incluida: ${LIMITES.impresion} fotos\n\n`;
     summary += `📊 RESUMEN ACTUAL:\n`;
     summary += `   Total de fotos disponibles: ${photos.length}\n`;
+    summary += `   🖼️ Para ampliación: ${stats.ampliacion}/${LIMITES.ampliacion}\n`;
     summary += `   📸 Para impresión: ${stats.impresion}/${LIMITES.impresion} ${stats.impresion === LIMITES.impresion ? '✓' : stats.impresion > LIMITES.impresion ? '⚠️ ADICIONALES' : '⚠️ FALTA'}\n`;
     summary += `   💌 Para invitación: ${stats.invitacion}\n`;
     summary += `   ❌ Descartadas: ${stats.descartada}\n`;
@@ -751,11 +653,11 @@ function showToast(message, type = 'success') {
 // EVENT LISTENERS
 // ========================================
 document.addEventListener('DOMContentLoaded', () => {
+    loadSelections();
     renderGallery();
     setupLazyLoad();
     updateStats();
     updateFilterButtons();
-    loadSelections();
 
     // Restaurar filtro y scroll de la sesión anterior
     const savedFilter = localStorage.getItem(KEY_FILTER);
@@ -773,6 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnFilterSinClasificar = document.getElementById('btnFilterSinClasificar');
 
     if (btnFilterAll) btnFilterAll.addEventListener('click', () => setFilter('all'));
+    document.getElementById('btnFilterAmpliacion')?.addEventListener('click', () => setFilter('ampliacion'));
     if (btnFilterImpresion) btnFilterImpresion.addEventListener('click', () => setFilter('impresion'));
     if (btnFilterInvitacion) btnFilterInvitacion.addEventListener('click', () => setFilter('invitacion'));
     if (btnFilterDescartada) btnFilterDescartada.addEventListener('click', () => setFilter('descartada'));
@@ -834,11 +737,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnPrevPhoto) btnPrevPhoto.addEventListener('click', () => navigatePhoto('prev'));
     if (btnNextPhoto) btnNextPhoto.addEventListener('click', () => navigatePhoto('next'));
-
-    // Polling: sincronizar con otros usuarios cada 30 segundos
-    if (sbDisponible) {
-        setInterval(() => { if (document.hidden) return; if (!modalOpen) loadSelections(true); }, 120000); // Disk IO: antes 20-30 s
-    }
 
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
