@@ -90,6 +90,13 @@ const photos = [
     "imagenes/Quinceañera fucsia mirando sobre el hombro-9.webp",
     "imagenes/Quinceañera de fucsia en el jardín-10.webp",
 ];
+// Orden en pantalla: primero las editadas (sin nombre de cámara tipo IMG_5741), luego las de sesión.
+// La posición en `photos` no cambia, por eso las selecciones guardadas no se cruzan.
+const esDeCamara = p => /\/[A-Z0-9_]{3,4}\d{4,5}\.webp$/.test(p);
+const ORDEN = [
+    ...[...photos.keys()].filter(i => !esDeCamara(photos[i])),
+    ...[...photos.keys()].filter(i => esDeCamara(photos[i])),
+];
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
     return fullPath.replace('imagenes/', 'imagenes/thumb/');
@@ -274,7 +281,8 @@ function renderGallery() {
         return;
     }
 
-    photos.forEach((photo, index) => {
+    ORDEN.forEach(index => {
+        const photo = photos[index];
         const selection = photoSelections[index] || {};
         const hasAny = selection.ampliacion || selection.impresion || selection.invitacion || selection.descartada;
 
@@ -486,18 +494,8 @@ function closeModal() {
 function navigatePhoto(direction) {
     if (currentPhotoIndex === null) return;
 
-    let newIndex;
-    if (direction === "next") {
-        newIndex = currentPhotoIndex + 1;
-        if (newIndex >= photos.length) {
-            newIndex = 0;
-        }
-    } else if (direction === "prev") {
-        newIndex = currentPhotoIndex - 1;
-        if (newIndex < 0) {
-            newIndex = photos.length - 1;
-        }
-    }
+    const paso = direction === 'next' ? 1 : -1;
+    const newIndex = ORDEN[(ORDEN.indexOf(currentPhotoIndex) + paso + ORDEN.length) % ORDEN.length];
 
     guardarFotoActual();
     openModal(newIndex);
